@@ -1,17 +1,11 @@
 
 workflows:
-  ios-workflow:
-    name: AM VIDEO HD
+  ios-unsigned:
+    name: AM VIDEO HD - Unsigned IPA
     max_build_duration: 60
     instance_type: mac_mini_m2
 
     environment:
-      ios_signing:
-        distribution_type: development
-        bundle_identifier: com.amvideohd.app
-      vars:
-        XCODE_PROJECT: AMVIDEOHD.xcodeproj
-        XCODE_SCHEME: AMVIDEOHD
       xcode: latest
 
     scripts:
@@ -21,12 +15,25 @@ workflows:
       - name: Generate Xcode project
         script: xcodegen generate
 
-      - name: Configure signing
-        script: xcode-project use-profiles
+      - name: Build unsigned app
+        script: |
+          xcodebuild \
+            -project AMVIDEOHD.xcodeproj \
+            -scheme AMVIDEOHD \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
 
-      - name: Build IPA
-        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+      - name: Package unsigned IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/AMVIDEOHD.app Payload/
+          zip -r AM-VIDEO-HD-Unsigned.ipa Payload
+          mkdir -p artifacts
+          mv AM-VIDEO-HD-Unsigned.ipa artifacts/
 
     artifacts:
-      - build/ios/ipa/*.ipa
-      - /tmp/xcodebuild_logs/*.log
+      - artifacts/*.ipa
