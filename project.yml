@@ -1,3 +1,4 @@
+
 name: AMVIDEOHD
 
 options:
@@ -16,8 +17,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.amvideohd.app
-        PRODUCT_NAME: AM VIDEO HD
+        PRODUCT_NAME: AMVIDEOHD
         INFOPLIST_KEY_CFBundleDisplayName: AM VIDEO HD
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: 5.0
         TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
