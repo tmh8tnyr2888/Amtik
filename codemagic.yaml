@@ -10,10 +10,12 @@ workflows:
 
     scripts:
       - name: Install XcodeGen
-        script: brew install xcodegen
+        script: |
+          brew install xcodegen
 
       - name: Generate Xcode project
-        script: xcodegen generate
+        script: |
+          xcodegen generate
 
       - name: Build unsigned app
         script: |
@@ -25,6 +27,7 @@ workflows:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
+            GENERATE_INFOPLIST_FILE=YES \
             build
 
       - name: Package unsigned IPA
